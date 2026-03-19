@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technologia THz | Whieda — Profilaktyka Zdrowia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #04080f;
+    --bg2:     #070d1a;
+    --bg3:     #0a1220;
+    --card:    #0d1628;
+    --card2:   #0f1a30;
+    --accent:  #00c6ff;
+    --accent2: #0077b6;
+    --accent3: #48cae4;
+    --gold:    #c9a84c;
+    --gold2:   #f0d080;
+    --green:   #00e676;
+    --text:    #dde8f5;
+    --text2:   #8faac2;
+    --text3:   #5a7a99;
+    --border:  rgba(0,198,255,0.12);
+    --border2: rgba(0,198,255,0.07);
+    --glow:    0 0 40px rgba(0,198,255,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,198,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,198,255,0.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(4,8,15,0.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--text);display:flex;align-items:center;gap:8px;}
+  .nav-logo span{color:var(--accent);}
+  .nav-links{display:flex;gap:22px;list-style:none;}
+  .nav-links a{color:var(--text2);text-decoration:none;font-size:.8rem;letter-spacing:.04em;transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  @media(max-width:700px){nav{padding:12px 16px;}.nav-links{gap:12px;}.nav-links li:nth-child(n+4){display:none;}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 70px;overflow:hidden;}
+  .orb{position:absolute;border-radius:50%;pointer-events:none;}
+  .o1{width:800px;height:800px;top:-250px;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,119,182,.18) 0%,transparent 70%);animation:oA 7s ease-in-out infinite;}
+  .o2{width:400px;height:400px;bottom:-80px;right:-100px;background:radial-gradient(ellipse,rgba(0,198,255,.08) 0%,transparent 70%);animation:oB 9s ease-in-out infinite;}
+  .o3{width:300px;height:300px;bottom:100px;left:-60px;background:radial-gradient(ellipse,rgba(201,168,76,.08) 0%,transparent 70%);animation:oC 11s ease-in-out infinite;}
+  @keyframes oA{0%,100%{opacity:1}50%{opacity:.6}}
+  @keyframes oB{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+  @keyframes oC{0%,100%{transform:scale(1)}50%{transform:scale(.9)}}
+  .waves{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;pointer-events:none;}
+  .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(0,198,255,.12);animation:expand 5s linear infinite;}
+  .ring:nth-child(2){animation-delay:1.67s;}.ring:nth-child(3){animation-delay:3.33s;}
+  @keyframes expand{0%{transform:scale(0);opacity:.9}100%{transform:scale(1);opacity:0}}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,198,255,.08);border:1px solid rgba(0,198,255,.22);border-radius:100px;padding:6px 20px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:28px;position:relative;z-index:2;}
+  .hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink 2s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,5rem);font-weight:700;line-height:1.1;position:relative;z-index:2;margin-bottom:16px;}
+  .hero h1 .blue{color:var(--accent);}
+  .hero h1 .italic{font-style:italic;color:var(--gold);}
+  .hero-sub{font-size:1.05rem;color:var(--text2);max-width:640px;line-height:1.8;position:relative;z-index:2;margin-bottom:48px;font-weight:300;}
+  .hero-stats{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2;margin-bottom:50px;}
+  .stat-item{text-align:center;}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--accent);font-weight:700;}
+  .stat-label{font-size:.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.12em;margin-top:2px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2;margin-bottom:52px;}
+  .btn-p{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;text-decoration:none;border-radius:100px;padding:13px 28px;font-size:.88rem;font-weight:600;box-shadow:0 4px 20px rgba(0,198,255,.3);transition:transform .2s,box-shadow .2s;}
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,198,255,.45);}
+  .btn-s{display:inline-flex;align-items:center;gap:8px;background:rgba(0,198,255,.07);border:1px solid rgba(0,198,255,.25);color:var(--accent);text-decoration:none;border-radius:100px;padding:13px 28px;font-size:.88rem;font-weight:500;transition:background .2s,transform .2s;}
+  .btn-s:hover{background:rgba(0,198,255,.14);transform:translateY(-2px);}
+  .btn-w{display:inline-flex;align-items:center;gap:8px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3);color:#25d366;text-decoration:none;border-radius:100px;padding:13px 28px;font-size:.88rem;font-weight:500;transition:background .2s,transform .2s;}
+  .btn-w:hover{background:rgba(37,211,102,.2);transform:translateY(-2px);}
+  .scroll-hint{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text3);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;}
+  .scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--accent3),transparent);animation:sa 2s ease-in-out infinite;}
+  @keyframes sa{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.4;transform:scaleY(.6)}}
+
+  /* LAYOUT */
+  .wrap{position:relative;z-index:1;padding:90px 24px;max-width:1200px;margin:0 auto;}
+  .bg2{background:var(--bg2);}
+  .stag{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+  .stag::before{content:'';display:block;width:30px;height:1px;background:var(--accent);}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.9rem);font-weight:600;line-height:1.2;margin-bottom:18px;}
+  h2 span{color:var(--accent);}h2 em{font-style:italic;color:var(--gold);}
+  .lead{font-size:1.02rem;color:var(--text2);line-height:1.8;max-width:700px;font-weight:300;margin-bottom:52px;}
+  .divider{height:1px;background:linear-gradient(to right,transparent,rgba(0,198,255,.15),transparent);}
+
+  /* JAK DZIALA */
+  .spec-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px;margin-bottom:56px;position:relative;overflow:hidden;}
+  .spec-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,#6c63ff,#00c6ff,#48cae4,#00ff94,#ffd700,#ff6b6b);}
+  .spec-tit{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-bottom:22px;}
+  .spec-row{display:flex;align-items:stretch;height:58px;border-radius:8px;overflow:hidden;gap:2px;margin-bottom:10px;}
+  .seg{display:flex;align-items:center;justify-content:center;font-size:.68rem;font-family:'DM Mono',monospace;text-align:center;cursor:default;transition:filter .2s;}
+  .seg:hover{filter:brightness(1.2);}
+  .s-radio{flex:2;background:rgba(108,99,255,.3);color:#b0a8ff;}
+  .s-micro{flex:1.5;background:rgba(0,119,182,.4);color:#7dd3fc;}
+  .s-thz{flex:1.5;background:rgba(0,198,255,.7);color:#fff;font-weight:700;border:2px solid rgba(0,198,255,.8);box-shadow:0 0 24px rgba(0,198,255,.45);letter-spacing:.05em;}
+  .s-ir{flex:1.5;background:rgba(255,140,0,.3);color:#fcd34d;}
+  .s-vis{flex:1;background:linear-gradient(to right,#6c63ff,#00c6ff,#00ff94,#ffd700,#ff6b6b);color:#fff;font-size:.6rem;}
+  .s-uv{flex:.8;background:rgba(200,0,255,.3);color:#e879f9;font-size:.62rem;}
+  .s-xr{flex:.8;background:rgba(255,50,50,.25);color:#fca5a5;font-size:.6rem;}
+  .spec-nums{display:flex;justify-content:space-between;margin-top:6px;}
+  .spec-num{font-family:'DM Mono',monospace;font-size:.63rem;color:var(--text3);}
+  .spec-note{margin-top:20px;background:rgba(0,198,255,.06);border:1px solid rgba(0,198,255,.18);border-radius:10px;padding:18px 22px;display:flex;gap:16px;align-items:flex-start;}
+  .spec-note-ico{font-size:1.6rem;flex-shrink:0;}
+  .spec-note p{font-size:.85rem;color:var(--text2);line-height:1.75;}
+  .spec-note strong{color:var(--accent);}
+
+  .how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;counter-reset:step;}
+  .how-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:28px 24px;counter-increment:step;}
+  .how-card::before{content:counter(step,'0');font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:rgba(0,198,255,.1);display:block;margin-bottom:12px;line-height:1;}
+  .how-title{font-size:.95rem;font-weight:600;margin-bottom:8px;}
+  .how-desc{font-size:.81rem;color:var(--text2);line-height:1.65;}
+
+  /* SCHORZENIA */
+  .cond-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;margin-top:50px;}
+  .cond{background:var(--card);border:1px solid var(--border2);border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+  .cond:hover{transform:translateY(-4px);box-shadow:0 16px 50px rgba(0,0,0,.4),0 0 24px rgba(0,198,255,.08);}
+  .cond-top{display:flex;align-items:center;gap:14px;padding:22px 22px 16px;border-bottom:1px solid var(--border2);}
+  .cond-ico{width:48px;height:48px;border-radius:12px;background:rgba(0,198,255,.1);border:1px solid rgba(0,198,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+  .cond-name{font-size:.98rem;font-weight:600;color:var(--text);}
+  .cond-sub{font-size:.72rem;color:var(--text3);margin-top:2px;}
+  .cond-body{padding:16px 22px 22px;}
+  .cond-prob{font-size:.82rem;color:var(--text2);line-height:1.7;margin-bottom:14px;}
+  .cond-lbl{font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent3);margin-bottom:8px;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{font-size:.65rem;padding:4px 10px;border-radius:100px;background:rgba(0,198,255,.07);border:1px solid rgba(0,198,255,.18);color:var(--accent3);font-family:'DM Mono',monospace;}
+  .chip.g{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.2);color:var(--gold);}
+  .chip.gr{background:rgba(0,230,118,.07);border-color:rgba(0,230,118,.2);color:#69f0ae;}
+  .cond-ben{margin-top:14px;padding:10px 14px;background:rgba(0,230,118,.05);border-left:3px solid rgba(0,230,118,.3);border-radius:0 8px 8px 0;font-size:.79rem;color:var(--text2);line-height:1.6;}
+  .cond-ben strong{color:#69f0ae;}
+
+  /* PRODUKTY */
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;margin-top:50px;}
+  .prod{background:var(--card);border:1px solid var(--border2);border-radius:20px;overflow:hidden;transition:transform .3s,box-shadow .3s;position:relative;}
+  .prod:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4),var(--glow);}
+  .prod.star{border-color:rgba(201,168,76,.35);}
+  .prod.feat{grid-column:span 2;}
+  @media(max-width:700px){.prod.feat{grid-column:span 1;}}
+  .star-b{position:absolute;top:14px;right:14px;background:linear-gradient(135deg,rgba(201,168,76,.25),rgba(240,208,128,.15));border:1px solid rgba(201,168,76,.4);border-radius:100px;padding:4px 12px;font-size:.62rem;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
+  .prod-h{padding:26px 26px 18px;border-bottom:1px solid var(--border2);display:flex;align-items:flex-start;gap:14px;}
+  .prod-ico{width:50px;height:50px;border-radius:12px;flex-shrink:0;background:rgba(0,198,255,.1);border:1px solid rgba(0,198,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+  .prod-ico.g{background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.25);}
+  .prod-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;}
+  .prod-cat{font-size:.68rem;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:3px;}
+  .prod-b{padding:18px 26px 24px;}
+  .prod-desc{font-size:.82rem;color:var(--text2);line-height:1.7;margin-bottom:16px;}
+  .blist{list-style:none;display:flex;flex-direction:column;gap:7px;}
+  .blist li{display:flex;align-items:flex-start;gap:10px;font-size:.8rem;color:var(--text2);line-height:1.5;}
+  .blist li::before{content:'→';color:var(--accent);font-size:.75rem;margin-top:1px;flex-shrink:0;}
+  .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .tc{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(0,198,255,.06);border:1px solid rgba(0,198,255,.15);color:var(--accent3);}
+  .tc.g{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.2);color:var(--gold);}
+  .feat-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+  .feat-b{background:var(--bg3);border-radius:8px;padding:12px 14px;font-size:.77rem;color:var(--text2);}
+  .feat-b strong{display:block;color:var(--text);font-size:.8rem;margin-bottom:2px;}
+
+  /* SYNERGIA */
+  .syn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:48px;}
+  .syn{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:24px;position:relative;overflow:hidden;}
+  .syn::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(to bottom,var(--accent),var(--accent2));}
+  .syn-area{font-size:.95rem;font-weight:600;margin-bottom:8px;padding-left:14px;}
+  .syn-prods{font-size:.72rem;color:var(--accent);font-family:'DM Mono',monospace;padding-left:14px;margin-bottom:10px;letter-spacing:.04em;}
+  .syn-desc{font-size:.8rem;color:var(--text2);line-height:1.65;padding-left:14px;}
+
+  /* SAFETY */
+  .safe-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px;}
+  @media(max-width:700px){.safe-cols{grid-template-columns:1fr;}}
+  .safe-box{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:30px;}
+  .safe-box.ok{border-color:rgba(0,230,118,.15);}
+  .safe-box.warn{border-color:rgba(255,165,0,.15);}
+  .safe-h{display:flex;align-items:center;gap:12px;font-size:1rem;font-weight:600;margin-bottom:20px;}
+  .dot-ok{width:10px;height:10px;border-radius:50%;background:#00e676;box-shadow:0 0 8px rgba(0,230,118,.5);}
+  .dot-warn{width:10px;height:10px;border-radius:50%;background:#ffa500;box-shadow:0 0 8px rgba(255,165,0,.5);}
+  .si{display:flex;gap:12px;margin-bottom:13px;font-size:.81rem;color:var(--text2);line-height:1.6;}
+  .si .i{flex-shrink:0;}
+  .gio{color:#00e676;font-weight:bold;}
+  .wio{color:#ffa500;font-weight:bold;}
+
+  /* CTA */
+  .cta-box{background:linear-gradient(135deg,rgba(0,119,182,.25) 0%,rgba(0,198,255,.1) 50%,rgba(201,168,76,.12) 100%);border:1px solid rgba(0,198,255,.2);border-radius:24px;padding:60px 40px;text-align:center;position:relative;overflow:hidden;}
+  .cta-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,198,255,.1),transparent 70%);pointer-events:none;}
+  .cta-t{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;margin-bottom:12px;position:relative;z-index:1;}
+  .cta-s{font-size:.95rem;color:var(--text2);line-height:1.7;max-width:560px;margin:0 auto 36px;position:relative;z-index:1;}
+  .cta-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;}
+  .btn-bp{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;text-decoration:none;border-radius:100px;padding:16px 32px;font-size:.95rem;font-weight:600;box-shadow:0 6px 24px rgba(0,198,255,.35);transition:transform .2s,box-shadow .2s;}
+  .btn-bp:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,198,255,.5);}
+  .btn-ba{display:inline-flex;align-items:center;gap:10px;background:rgba(0,198,255,.08);border:1px solid rgba(0,198,255,.28);color:var(--accent);text-decoration:none;border-radius:100px;padding:16px 32px;font-size:.95rem;font-weight:500;transition:background .2s,transform .2s;}
+  .btn-ba:hover{background:rgba(0,198,255,.15);transform:translateY(-2px);}
+  .btn-bw{display:inline-flex;align-items:center;gap:10px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3);color:#25d366;text-decoration:none;border-radius:100px;padding:16px 32px;font-size:.95rem;font-weight:500;transition:background .2s,transform .2s;}
+  .btn-bw:hover{background:rgba(37,211,102,.2);transform:translateY(-2px);}
+
+  .contact-row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:48px;}
+  .cc{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:24px 30px;text-align:center;flex:1;min-width:220px;max-width:320px;transition:border-color .2s;}
+  .cc:hover{border-color:rgba(0,198,255,.3);}
+  .cc-ico{font-size:2rem;margin-bottom:10px;}
+  .cc-tit{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--text3);margin-bottom:8px;font-family:'DM Mono',monospace;}
+  .cc-val a{text-decoration:none;font-size:.88rem;font-weight:500;}
+  .cc-desc{font-size:.75rem;color:var(--text3);margin-top:6px;line-height:1.6;}
+
+  /* FOOTER */
+  footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 40px 36px;position:relative;z-index:1;}
+  .fi{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:48px;}
+  @media(max-width:700px){.fi{grid-template-columns:1fr;gap:28px;}}
+  .fb{font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:10px;}
+  .fd{font-size:.79rem;color:var(--text3);line-height:1.7;max-width:300px;}
+  .fc h4{font-size:.68rem;text-transform:uppercase;letter-spacing:.15em;color:var(--text3);margin-bottom:14px;font-family:'DM Mono',monospace;}
+  .fl{list-style:none;}
+  .fl li{margin-bottom:8px;}
+  .fl a{text-decoration:none;font-size:.81rem;color:var(--text2);transition:color .2s;}
+  .fl a:hover{color:var(--accent);}
+  .disc{max-width:1200px;margin:0 auto;padding-top:28px;border-top:1px solid var(--border2);font-size:.7rem;color:var(--text3);line-height:1.75;}
+  .disc strong{color:var(--text2);}
+
+  /* UTILS */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Whieda <span>· THz Profilaktyka</span></div>
+  <ul class="nav-links">
+    <li><a href="#jak-dziala">Jak działa?</a></li>
+    <li><a href="#schorzenia">Profilaktyka</a></li>
+    <li><a href="#produkty">Produkty</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="waves"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+
+  <div class="hero-badge">Profilaktyka zdrowia · Technologia THz</div>
+  <h1>
+    Technologia, którą<br>
+    <span class="blue">nosi Twoje ciało</span><br>
+    od zawsze —<br>
+    <span class="italic">teraz w Twoich rękach</span>
+  </h1>
+  <p class="hero-sub">
+    Każda komórka Twojego ciała emituje i pochłania fale terahercowe (THz).
+    Urządzenia Whieda wzmacniają ten naturalny sygnał, wspierając organizm
+    w profilaktyce dziesiątek schorzeń — bez leków, bez skutków ubocznych.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">18+</div><div class="stat-label">lat na rynku</div></div>
+    <div class="stat-item"><div class="stat-num">190+</div><div class="stat-label">krajów dystrybucji</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">Promieniowanie jonizujące</div></div>
+    <div class="stat-item"><div class="stat-num">10–12</div><div class="stat-label">cm penetracji w ciało</div></div>
+  </div>
+  <div class="hero-ctas">
+    <a href="https://eu.whieda.org/#/register?shareId=2588012114213354484" target="_blank" class="btn-p">🛒 Zarejestruj się i zamów</a>
+    <a href="https://eu.whieda.org/#/register?shareId=2588012206621057310" target="_blank" class="btn-s">🤝 Dołącz jako Partner</a>
+    <a href="https://wa.me/48609778110" target="_blank" class="btn-w">💬 WhatsApp +48 609 778 110</a>
+  </div>
+  <div class="scroll-hint"><span>Czytaj dalej</span><div class="scroll-line"></div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- JAK DZIAŁA -->
+<div class="wrap" id="jak-dziala">
+  <div class="stag">01 / Jak to działa?</div>
+  <h2>Twoje ciało <em>samo</em><br>wie, jak się <span>naprawić</span></h2>
+  <p class="lead">
+    Promieniowanie terahercowe (THz) to rodzaj fal elektromagnetycznych całkowicie bezpiecznych —
+    bez promieniowania jonizującego, bez efektów ubocznych. Co ważne: organizm ludzki
+    <strong style="color:var(--accent)">naturalnie je emituje</strong>.
+    Technologia Whieda wzmacnia ten sygnał i kieruje go tam, gdzie jest potrzebny.
+  </p>
+
+  <div class="spec-box reveal">
+    <div class="spec-tit">Gdzie THz leży w spektrum elektromagnetycznym?</div>
+    <div class="spec-row">
+      <div class="seg s-radio">Fale<br>radiowe</div>
+      <div class="seg s-micro">Mikrofale</div>
+      <div class="seg s-thz">⚡ THz<br>(Whieda)</div>
+      <div class="seg s-ir">Podczerwień</div>
+      <div class="seg s-vis">Światło</div>
+      <div class="seg s-uv">UV</div>
+      <div class="seg s-xr">RTG / γ</div>
+    </div>
+    <div class="spec-nums">
+      <span class="spec-num">← Bezpieczne</span>
+      <span class="spec-num">THz jest tutaj</span>
+      <span class="spec-num">Niebezpieczne (jonizujące) →</span>
+    </div>
+    <div class="spec-note">
+      <div class="spec-note-ico">💡</div>
+      <p>
+        <strong>Prosto mówiąc:</strong> THz to fale daleko od niebezpiecznego RTG czy UV.
+        Są <strong>40-krotnie słabsze od światła słonecznego</strong>, a jednocześnie
+        penetrują ciało do głębokości <strong>10–12 cm</strong> — docierając do mięśni,
+        naczyń krwionośnych i nerwów. Nasze ciało jest na nie biologicznie „nastrojone" —
+        to jego naturalny język.
+      </p>
+    </div>
+  </div>
+
+  <div class="how-grid">
+    <div class="how-card reveal"><div class="how-title">Wnika w głąb</div><div class="how-desc">Fale THz przenikają przez skórę, tłuszcz i mięśnie do głębokości nawet 12 cm — bez bólu, bez inwazji, bez zastrzyków.</div></div>
+    <div class="how-card reveal" style="transition-delay:.08s"><div class="how-title">Pobudza komórki</div><div class="how-desc">Wzbudza „uśpione" komórki, uruchamiając ich naturalne zdolności naprawcze i regeneracyjne.</div></div>
+    <div class="how-card reveal" style="transition-delay:.16s"><div class="how-title">Poprawia krążenie</div><div class="how-desc">Rozszerza naczynia mikrokrążenia, poprawiając transport tlenu i składników odżywczych do każdej komórki.</div></div>
+    <div class="how-card reveal" style="transition-delay:.24s"><div class="how-title">Neutralizuje wolne rodniki</div><div class="how-desc">Niszczy cząsteczki ROS odpowiedzialne za starzenie i stany zapalne, wspierając naturalną obronę organizmu.</div></div>
+    <div class="how-card reveal" style="transition-delay:.32s"><div class="how-title">Równoważy jony</div><div class="how-desc">Przywraca właściwy potencjał błon komórkowych przez dostarczenie ujemnych jonów — klucz do sprawnego metabolizmu.</div></div>
+    <div class="how-card reveal" style="transition-delay:.40s"><div class="how-title">Wzmacnia odporność</div><div class="how-desc">Stymuluje aktywność komórek układu immunologicznego i produkcję białek ochronnych w każdej sesji.</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SCHORZENIA -->
+<div class="bg2">
+<div class="wrap" id="schorzenia">
+  <div class="stag">02 / Profilaktyka schorzeń</div>
+  <h2>Na co <span>może pomóc</span><br>profilaktycznie <em>Whieda?</em></h2>
+  <p class="lead">
+    Produkty Whieda nie leczą chorób — wspierają organizm w ich profilaktyce
+    i utrzymaniu naturalnej równowagi zdrowotnej. Poniżej najczęstsze obszary zastosowania.
+  </p>
+
+  <div class="cond-grid">
+
+    <div class="cond reveal">
+      <div class="cond-top"><div class="cond-ico">🫀</div><div><div class="cond-name">Układ krążenia</div><div class="cond-sub">Miażdżyca, nadciśnienie, żylaki, zimne kończyny</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Słabe mikrokrążenie to jeden z głównych czynników ryzyka zawału i udaru. Zimne dłonie i stopy, drętwienia, uczucie ciężkich nóg — to wczesne sygnały ostrzegawcze, które warto wyprzedzić.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Cell Activator PRO</span><span class="chip">Sauna Ba Gua</span><span class="chip">Energy Shawl</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> THz rozszerza naczynia mikrokrążenia, poprawia elastyczność śródbłonka i dotlenienie tkanek — naturalna tarcza przed miażdżycą i zakrzepami.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.07s">
+      <div class="cond-top"><div class="cond-ico">🦴</div><div><div class="cond-name">Stawy i kości</div><div class="cond-sub">Artroza, artretyzm, osteoporoza, bóle stawów</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Choroba zwyrodnieniowa stawów zaczyna się od lat bagatelizowanego przeciążenia i słabego ukrwienia chrząstek. Ból stawów to już sygnał alarmowy — warto działać wcześniej.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Cell Activator PRO</span><span class="chip">Magic Foherb BEM</span><span class="chip">Wkładki Korekcyjne</span><span class="chip">Sauna Ba Gua</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> THz dociera do struktur stawowych głębiej niż ultradźwięki, poprawiając odżywienie chrząstki i redukując stan zapalny na poziomie komórkowym.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.14s">
+      <div class="cond-top"><div class="cond-ico">🧠</div><div><div class="cond-name">Stres i układ nerwowy</div><div class="cond-sub">Migreny, neuropatia, wypalenie, bezsenność</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Przewlekły stres, bezsenność, migreny, zespół wypalenia. Układ nerwowy przeciążony pracą i bodźcami cyfrowymi wymaga regularnej regeneracji — inaczej „wyłącza się" sam.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Cell Activator</span><span class="chip">High-Tech Glasses</span><span class="chip">Energy Shawl</span><span class="chip g">Aniony</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> Aniony poprawiają wydzielanie serotoniny i melatoniny. THz na odcinek szyjny kręgosłupa redukuje napięcie mięśniowe — główną przyczynę migreny.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.21s">
+      <div class="cond-top"><div class="cond-ico">🩺</div><div><div class="cond-name">Cukrzyca i metabolizm</div><div class="cond-sub">Insulinooporność, pre-cukrzyca, otyłość</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Insulinooporność i pre-cukrzyca poprzedzają cukrzycę typu 2 przez lata — bez objawów. Powolne pogarszanie się mikrokrążenia niszczy nerki, oczy i nerwy zanim cokolwiek poczujesz.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Cell Activator PRO</span><span class="chip">Sauna Ba Gua</span><span class="chip">Wkładki Korekcyjne</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> Poprawa mikrokrążenia w stopach (profilaktyka stopy cukrzycowej), wspomaganie detoksykacji przez skórę i aktywacja metabolizmu komórkowego.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.28s">
+      <div class="cond-top"><div class="cond-ico">👁️</div><div><div class="cond-name">Wzrok i oczy</div><div class="cond-sub">AMD, suche oczy, krótkowzroczność, zmęczenie wzroku</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Praca przy komputerze 8+ godzin, smartfon wieczorami — niebieskie światło HEV uszkadza siatkówkę latami. Pierwsze objawy to suche oczy i bóle głowy — ale uszkodzenie już trwa.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">High-Tech Glasses</span><span class="chip">Cell Activator</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> Grafen PA6/G filtruje niebieskie światło i emituje aniony poprawiające mikrokrążenie oczodołu — profilaktyka AMD, zaćmy i postępującej wady wzroku.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.35s">
+      <div class="cond-top"><div class="cond-ico">👩</div><div><div class="cond-name">Zdrowie intymne kobiety</div><div class="cond-sub">Infekcje intymne, bolesne miesiączkowanie, pH</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Nawracające infekcje intymne, zaburzenia pH pochwy, endometrioza, bolesne miesiączkowanie — problemy dotykające co drugiej kobiety. Często wynikają z zaburzeń flory bakteryjnej i mikrokrążenia.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Anion+ Podpaski</span><span class="chip">Cell Activator</span><span class="chip">Magic Foherb BEM</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> 6000 anionów/cm³ eliminuje bakterie beztlenowe i grzyby. THz na obszar miednicy poprawia krążenie i reguluje równowagę hormonalną.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.42s">
+      <div class="cond-top"><div class="cond-ico">🔋</div><div><div class="cond-name">Chroniczne zmęczenie</div><div class="cond-sub">CFS, brak energii, mgła umysłowa, apatia</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Ciągłe zmęczenie mimo snu, brak energii, mgła umysłowa — to nie lenistwo. To objaw przeciążenia mitochondriów i deficytu energetycznego na poziomie komórkowym. Organizm błaga o pomoc.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Cell Activator PRO</span><span class="chip">Energy Shawl</span><span class="chip g">Aniony</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> THz reaktywuje mitochondria — dosłownie „ładuje akumulator" komórek. Aniony poprawiają wysycenie krwi tlenem i redukują poziom kortyzolu.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.49s">
+      <div class="cond-top"><div class="cond-ico">🌿</div><div><div class="cond-name">Skóra i starzenie</div><div class="cond-sub">Zmarszczki, wiotczenie, łuszczyca, wypadanie włosów</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Zmarszczki, wiotczenie skóry, wypadanie włosów, łuszczyca — każde z nich ma u podstaw zaburzenia mikrokrążenia skóry i nadmiar wolnych rodników. To starzenie komórkowe od środka.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Cell Activator PRO</span><span class="chip">Energy Shawl</span><span class="chip">High-Tech Glasses</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> THz stymuluje produkcję kolagenu i elastyny od środka. Neutralizacja wolnych rodników spowalnia starzenie — naturalny anti-aging bez iniekcji.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.56s">
+      <div class="cond-top"><div class="cond-ico">🫁</div><div><div class="cond-name">Układ oddechowy</div><div class="cond-sub">Astma, zapalenie zatok, alergie, infekcje</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Astma, przewlekłe zapalenie zatok, nawracające infekcje, alergie. Powietrze w miastach i klimatyzowanych biurach jest pozbawione jonów ujemnych — co obniża odporność dróg oddechowych.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Cell Activator PRO</span><span class="chip g">Anionizator</span><span class="chip">Sauna Ba Gua</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> Emisja anionów oczyszcza powietrze z alergenów i patogenów. Sauna FIR wzmacnia śluzówki dróg oddechowych — profilaktyka sezonowych infekcji.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.63s">
+      <div class="cond-top"><div class="cond-ico">🦵</div><div><div class="cond-name">Kręgosłup i wady postawy</div><div class="cond-sub">Dyskopatia, rwica kulszowa, ból pleców, skolioza</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">80% Polaków ma ból pleców. Dyskopatia, rwica kulszowa, skolioza — zaczynają się od lat złej postawy i słabego krążenia w dyskach kręgosłupa. Siedzący tryb życia zabija kręgosłup powoli.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Cell Activator PRO</span><span class="chip">Wkładki Korekcyjne</span><span class="chip">Energy Shawl</span><span class="chip">Magic Foherb BEM</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> Korekcja biomechaniki stopy eliminuje przeciążenia. THz redukuje napięcie mięśni przykręgosłupowych i wspomaga krążenie w dyskach.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.70s">
+      <div class="cond-top"><div class="cond-ico">🛡️</div><div><div class="cond-name">Odporność ogólna</div><div class="cond-sub">Częste infekcje, Hashimoto, RZS, autoimmunologia</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Często chorujące osoby, choroby autoimmunologiczne (Hashimoto, RZS, łuszczyca) — coraz powszechniejsze w świecie stresu i toksyn. Układ odpornościowy potrzebuje codziennego wsparcia.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Cell Activator PRO</span><span class="chip">Sauna Ba Gua</span><span class="chip gr">Anion+ Podpaski</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> THz aktywuje komórki NK i makrofagi. Sauna FIR indukuje HSP70 — białka szoku cieplnego o silnym działaniu immunostymulującym.</div>
+      </div>
+    </div>
+
+    <div class="cond reveal" style="transition-delay:.77s">
+      <div class="cond-top"><div class="cond-ico">💤</div><div><div class="cond-name">Zaburzenia snu</div><div class="cond-sub">Bezsenność, brak fazy REM, nieregenerujący sen</div></div></div>
+      <div class="cond-body">
+        <div class="cond-prob">Niedobór snu to epidemia XXI wieku. Bezsenność, brak głębokiej fazy snu — prowadzą do otyłości, depresji, cukrzycy i chorób serca. U podstaw często leży deficyt melatoniny i anionów.</div>
+        <div class="cond-lbl">Produkty Whieda</div>
+        <div class="chips"><span class="chip">Cell Activator</span><span class="chip">Energy Shawl</span><span class="chip g">Aniony</span></div>
+        <div class="cond-ben"><strong>Efekt profilaktyczny:</strong> Aniony zwiększają wydzielanie melatoniny przez szyszynkę. Wieczorna sesja THz na kark reguluje układ parasympatyczny — naturalne zaśnięcie bez tabletek.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PRODUKTY -->
+<div class="wrap" id="produkty">
+  <div class="stag">03 / Ekosystem produktowy</div>
+  <h2>Produkty <span>Whieda</span> —<br><em>każdy dla czegoś innego</em></h2>
+  <p class="lead">
+    Każde urządzenie i akcesoria Whieda realizuje inną rolę profilaktyczną.
+    Używane razem, tworzą kompletny system dbania o zdrowie w domu.
+  </p>
+
+  <div class="prod-grid">
+
+    <div class="prod feat star reveal">
+      <div class="star-b">⭐ Produkt Flagowy</div>
+      <div class="prod-h">
+        <div class="prod-ico g">⚡</div>
+        <div><div class="prod-name">Cell Activator PRO</div><div class="prod-cat">Urządzenie THz · 6 technologii w 1</div></div>
+      </div>
+      <div class="prod-b">
+        <div class="prod-desc">Serce ekosystemu Whieda. Łączy sześć modalności biofizycznych w jednym urządzeniu domowego użytku. Może zastąpić wizytę u fizjoterapeuty, a regularnie stosowane stanowi najpotężniejszą profilaktykę bez recepty.</div>
+        <div class="feat-g">
+          <div class="feat-b"><strong>📡 Radiacja THz</strong>Penetracja do 12 cm, aktywacja komórek</div>
+          <div class="feat-b"><strong>🌡️ Podczerwień daleka (FIR)</strong>Panel ceramiczny, głęboka termoterapia</div>
+          <div class="feat-b"><strong>⚛️ Pole gyromagnetyczne</strong>Transport jonowy, regeneracja błon</div>
+          <div class="feat-b"><strong>💙 Fototerapia niebieska</strong>Efekt antybakteryjny, serotonina</div>
+          <div class="feat-b"><strong>🌿 Aromaterapia</strong>Relaks, układ oddechowy</div>
+          <div class="feat-b"><strong>🔋 Anionizacja</strong>Wolne rodniki, energia komórkowa</div>
+        </div>
+        <div class="tchips"><span class="tc g">THz dual-range</span><span class="tc">FIR ceramika</span><span class="tc">technologia kwantowa</span><span class="tc">ultradługa fala</span></div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-h"><div class="prod-ico">🧬</div><div><div class="prod-name">Cell Activator Classic</div><div class="prod-cat">Ręczne urządzenie THz</div></div></div>
+      <div class="prod-b">
+        <div class="prod-desc">Lżejsza wersja do użytku punktowego. Idealna na konkretne miejsca: kark, kolana, brzuch, stawy. Profilaktyka codziennego zmęczenia.</div>
+        <ul class="blist">
+          <li>Reaktywacja uśpionych komórek w miejscu aplikacji</li>
+          <li>Poprawa mikrokrążenia i limfy lokalnie</li>
+          <li>Profilaktyka starzenia skóry i tkanek łącznych</li>
+          <li>Wspomaganie detoksykacji organizmu</li>
+        </ul>
+        <div class="tchips"><span class="tc">THz</span><span class="tc">kwantowa</span><span class="tc">ultradługa fala</span></div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-h"><div class="prod-ico">🛡️</div><div><div class="prod-name">Anion+ Podpaski</div><div class="prod-cat">Higiena kobiety · Chip anionowo-magnetyczny</div></div></div>
+      <div class="prod-b">
+        <div class="prod-desc">Rewolucja w higienie intymnej. Opatentowany chip japońskiej produkcji łączący nanosrebro, FIR i aniony. Codziennie — profilaktycznie.</div>
+        <ul class="blist">
+          <li>6000 anionów/cm³ — profilaktyka zakażeń intymnych</li>
+          <li>Nanosrebro + FIR — działanie bakteriostatyczne</li>
+          <li>Jodła syberyjska — równowaga pH pochwy</li>
+          <li>Włókno bambusowe i polymer Sumitomo JP — bez toksyn</li>
+        </ul>
+        <div class="tchips"><span class="tc">aniony</span><span class="tc">FIR</span><span class="tc">nanosrebro</span><span class="tc">bambuk</span></div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-h"><div class="prod-ico">👁️</div><div><div class="prod-name">High-Tech Glasses</div><div class="prod-cat">Ochrona wzroku · Grafen PA6/G</div></div></div>
+      <div class="prod-b">
+        <div class="prod-desc">Nie tylko okulary — to urządzenie profilaktyczne zakładane na nos. Grafen emituje aniony przez cały dzień, oprawki chronią przed niebieskim światłem ekranów.</div>
+        <ul class="blist">
+          <li>Filtracja HEV blue-light — profilaktyka AMD</li>
+          <li>Aniony ze szkiełek grafenowych — redukcja zmęczenia oczu</li>
+          <li>Poprawa mikrokrążenia w naczyniach siatkówkowych</li>
+          <li>Profilaktyka postępującej krótkowzroczności</li>
+        </ul>
+        <div class="tchips"><span class="tc">grafen PA6/G</span><span class="tc">aniony</span><span class="tc">blue-light filter</span></div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-h"><div class="prod-ico">🌿</div><div><div class="prod-name">Energy Shawl</div><div class="prod-cat">Pasywna biostymulacja · German organiczny</div></div></div>
+      <div class="prod-b">
+        <div class="prod-desc">Nosisz go jak szal, a on pracuje za Ciebie. German organiczny emituje FIR i aniony przez cały czas noszenia — 24/7 profilaktyka szyi, karku i barków.</div>
+        <ul class="blist">
+          <li>FIR z germanu — penetracja 3–5 cm w mięśnie karku</li>
+          <li>Profilaktyka bólu szyi u pracowników biurowych</li>
+          <li>Aniony — adaptogenny wpływ na układ nerwowy</li>
+          <li>Wspomaganie krążenia w tętnicach szyjnych</li>
+        </ul>
+        <div class="tchips"><span class="tc">german organiczny</span><span class="tc">FIR</span><span class="tc">aniony</span></div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-h"><div class="prod-ico">💫</div><div><div class="prod-name">Magic Foherb BEM</div><div class="prod-cat">Masażer Bioenergii · Akupresura + FIR</div></div></div>
+      <div class="prod-b">
+        <div class="prod-desc">Połączenie akupresury punktowej, wibracji i FIR. Drenaż limfatyczny i poprawa przepływu energii przez meridiany TCM w jednym urządzeniu.</div>
+        <ul class="blist">
+          <li>Drenaż limfatyczny — profilaktyka obrzęków i zastojów</li>
+          <li>Stymulacja meridianów — równoważenie energii Qi</li>
+          <li>Redukcja napięcia mięśniowego — profilaktyka bólu</li>
+          <li>Wspomaganie propriorecepcji i krążenia</li>
+        </ul>
+        <div class="tchips"><span class="tc">FIR</span><span class="tc">wibracja</span><span class="tc">akupresura</span></div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-h"><div class="prod-ico">🦶</div><div><div class="prod-name">Wkładki Korekcyjne</div><div class="prod-cat">Biomechanika · Refleksologia stopy</div></div></div>
+      <div class="prod-b">
+        <div class="prod-desc">Każdy krok to masaż. Korekcja biomechaniczna stopy z jednoczesnym masażem stref refleksologicznych narządów wewnętrznych — profilaktyka od podstaw.</div>
+        <ul class="blist">
+          <li>Korekcja płaskostopia i przeciążeń stawu kolanowego</li>
+          <li>Równomierny rozkład nacisku — profilaktyka bólu pleców</li>
+          <li>Masaż stref refleksologicznych organów wewnętrznych</li>
+          <li>Profilaktyka ostrogi piętowej i zapalenia rozcięgna</li>
+        </ul>
+        <div class="tchips"><span class="tc">biomechanika</span><span class="tc">refleksologia</span><span class="tc">postura</span></div>
+      </div>
+    </div>
+
+    <div class="prod reveal">
+      <div class="prod-h"><div class="prod-ico">🔥</div><div><div class="prod-name">Sauna Ba Gua</div><div class="prod-cat">Termoterapia FIR · Detoks domowy</div></div></div>
+      <div class="prod-b">
+        <div class="prod-desc">Domowa sauna na podczerwień — bez pary, bez wysokiej temperatury. Głęboka termoterapia FIR wspierająca detoks, odporność i metabolizm każdego dnia.</div>
+        <ul class="blist">
+          <li>Detoks transskórny — wydalanie metali ciężkich przez pot</li>
+          <li>Indukcja HSP70 — białek szoku cieplnego i odporności</li>
+          <li>Profilaktyka otyłości — przyspieszenie metabolizmu</li>
+          <li>Normalizacja ciśnienia przez wazodylatację naczyniową</li>
+        </ul>
+        <div class="tchips"><span class="tc">FIR sauna</span><span class="tc">termoterapia</span><span class="tc">detoks</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SYNERGIA -->
+<div class="bg2">
+<div class="wrap" id="synergia">
+  <div class="stag">04 / Protokoły łączone</div>
+  <h2>Razem działają<br><em>wielokrotnie</em> <span>skuteczniej</span></h2>
+  <p class="lead">Największe efekty profilaktyczne osiągasz łącząc produkty Whieda w dedykowanych protokołach dla każdego układu organizmu.</p>
+  <div class="syn-grid">
+    <div class="syn reveal"><div class="syn-area">🫀 Serce i krążenie</div><div class="syn-prods">Cell Activator PRO + Ba Gua Sauna + Energy Shawl</div><div class="syn-desc">THz + termoterapia FIR + pasywna biostymulacja karku = kompleksowa profilaktyka miażdżycy, nadciśnienia i zaburzeń mikrokrążenia obwodowego.</div></div>
+    <div class="syn reveal" style="transition-delay:.08s"><div class="syn-area">🦴 Stawy i kręgosłup</div><div class="syn-prods">Cell Activator PRO + Wkładki + Magic Foherb BEM</div><div class="syn-desc">Korekcja biomechaniki + THz na stawy + drenaż limfatyczny meridianowy = profilaktyka zwyrodnienia stawów, dyskopatii i bólu pleców.</div></div>
+    <div class="syn reveal" style="transition-delay:.16s"><div class="syn-area">🧠 Nerwy i stres</div><div class="syn-prods">Cell Activator + High-Tech Glasses + Energy Shawl</div><div class="syn-desc">Ochrona wzroku + aniony (serotonina/melatonina) + THz na kark = profilaktyka migreny, bezsenności i wypalenia zawodowego.</div></div>
+    <div class="syn reveal" style="transition-delay:.24s"><div class="syn-area">👩 Zdrowie kobiety</div><div class="syn-prods">Anion+ Pads + Cell Activator + Magic Foherb BEM</div><div class="syn-desc">Profilaktyka infekcji intymnych + THz na miednicę + masaż meridianowy = kompleksowe wsparcie zdrowia kobiety na każdym etapie życia.</div></div>
+    <div class="syn reveal" style="transition-delay:.32s"><div class="syn-area">🛡️ Odporność</div><div class="syn-prods">Cell Activator PRO + Ba Gua Sauna + Aniony</div><div class="syn-desc">Aktywacja NK i makrofagów + HSP70 (sauna) + oczyszczanie powietrza = odporność bez suplementów chemicznych.</div></div>
+    <div class="syn reveal" style="transition-delay:.40s"><div class="syn-area">✨ Anti-aging</div><div class="syn-prods">Cell Activator PRO + Energy Shawl + High-Tech Glasses</div><div class="syn-desc">Neutralizacja wolnych rodników + stymulacja kolagenezy przez THz + ochrona przed stresem HEV = spowolnienie starzenia komórkowego bez iniekcji.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BEZPIECZEŃSTWO -->
+<div class="wrap" id="bezpieczenstwo">
+  <div class="stag">05 / Bezpieczeństwo</div>
+  <h2>Czy to jest <span>bezpieczne</span>?<br><em>Tak — oto dlaczego</em></h2>
+  <p class="lead">THz to promieniowanie niejonizujące — nie uszkadza DNA, nie powoduje nowotworów, nie ma skutków ubocznych przy stosowaniu zgodnym z zaleceniami. Jednak jak przy każdym urządzeniu — są sytuacje wymagające ostrożności.</p>
+  <div class="safe-cols">
+    <div class="safe-box ok reveal">
+      <div class="safe-h"><div class="dot-ok"></div>Bezpieczne dla większości osób</div>
+      <div class="si"><span class="i gio">✔</span><span>Dorośli w każdym wieku — profilaktyka codzienna</span></div>
+      <div class="si"><span class="i gio">✔</span><span>Osoby z bólem pleców, stawów, kręgosłupa</span></div>
+      <div class="si"><span class="i gio">✔</span><span>Kobiety — profilaktyka ginekologiczna (podpaski)</span></div>
+      <div class="si"><span class="i gio">✔</span><span>Pracownicy biurowi — zmęczenie oczu, ból szyi</span></div>
+      <div class="si"><span class="i gio">✔</span><span>Sportowcy — regeneracja po wysiłku</span></div>
+      <div class="si"><span class="i gio">✔</span><span>Seniorzy — profilaktyka mikrokrążenia i stawów</span></div>
+      <div class="si"><span class="i gio">✔</span><span>Osoby przemęczone, zestresowane chronicznym stresem</span></div>
+      <div class="si"><span class="i gio">✔</span><span>Stosowanie równolegle z lekami — bez interakcji</span></div>
+    </div>
+    <div class="safe-box warn reveal" style="transition-delay:.12s">
+      <div class="safe-h"><div class="dot-warn"></div>Wymagana konsultacja lekarza</div>
+      <div class="si"><span class="i wio">⚠</span><span>Ciąża — szczególnie I trymestr, brak pełnych danych</span></div>
+      <div class="si"><span class="i wio">⚠</span><span>Rozrusznik serca lub ICD — efekty pola magnetycznego</span></div>
+      <div class="si"><span class="i wio">⚠</span><span>Aktywna choroba nowotworowa — nie stosować bezpośrednio</span></div>
+      <div class="si"><span class="i wio">⚠</span><span>Gorączka powyżej 38,5°C — nie stosować termoterapii</span></div>
+      <div class="si"><span class="i wio">⚠</span><span>Czynne krwawienia i ostre stany zapalne</span></div>
+      <div class="si"><span class="i wio">⚠</span><span>Produkty Whieda nie zastępują leczenia — są profilaktyczne</span></div>
+      <div class="si"><span class="i wio">⚠</span><span>W razie wątpliwości zawsze skonsultuj się z lekarzem</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CTA / KONTAKT -->
+<div class="wrap" id="kontakt">
+  <div class="cta-box reveal">
+    <div class="cta-t">Gotowy, by zadbać o swoje<br>zdrowie <span style="color:var(--accent)">profilaktycznie</span>?</div>
+    <div class="cta-s">Wybierz swoją ścieżkę — kup produkt dla siebie, dołącz jako partner i zarabiaj polecając, lub po prostu napisz do mnie z pytaniem. Wszystko wyjaśnię.</div>
+    <div class="cta-btns">
+      <a href="https://eu.whieda.org/#/register?shareId=2588012114213354484" target="_blank" class="btn-bp">🛒 Zarejestruj się i zamów produkt</a>
+      <a href="https://eu.whieda.org/#/register?shareId=2588012206621057310" target="_blank" class="btn-ba">🤝 Zostań Partnerem Whieda</a>
+      <a href="https://wa.me/48609778110" target="_blank" class="btn-bw">💬 Napisz na WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="contact-row">
+    <div class="cc reveal">
+      <div class="cc-ico">🛒</div>
+      <div class="cc-tit">Sklep & Rejestracja</div>
+      <div class="cc-val"><a href="https://eu.whieda.org/#/register?shareId=2588012114213354484" target="_blank" style="color:var(--accent)">eu.whieda.org →</a></div>
+      <div class="cc-desc">Zarejestruj się i zamów produkty.<br>Rejestracja bezpłatna, dostawa do Polski.</div>
+    </div>
+    <div class="cc reveal" style="transition-delay:.1s">
+      <div class="cc-ico">🤝</div>
+      <div class="cc-tit">Program Partnerski</div>
+      <div class="cc-val"><a href="https://eu.whieda.org/#/register?shareId=2588012206621057310" target="_blank" style="color:var(--accent)">eu.whieda.org / partner →</a></div>
+      <div class="cc-desc">Polecaj i zarabiaj.<br>Zbuduj własny biznes z Whieda.</div>
+    </div>
+    <div class="cc reveal" style="transition-delay:.2s">
+      <div class="cc-ico">💬</div>
+      <div class="cc-tit">Pytania? Napisz do mnie</div>
+      <div class="cc-val"><a href="https://wa.me/48609778110" target="_blank" style="color:#25d366">+48 609 778 110 →</a></div>
+      <div class="cc-desc">WhatsApp — odpowiadam szybko.<br>Pomogę dobrać produkt dla Ciebie.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fi">
+    <div>
+      <div class="fb">Whieda <span style="color:var(--accent)">· THz Profilaktyka</span></div>
+      <p class="fd">Kompleksowy ekosystem produktów profilaktycznych oparty na technologii terahercowej (THz), podczerwieni dalekiej (FIR) i anionizacji. 18 lat doświadczenia, obecność w 190+ krajach.</p>
+    </div>
+    <div class="fc">
+      <h4>Nawigacja</h4>
+      <ul class="fl">
+        <li><a href="#jak-dziala">Jak działa THz?</a></li>
+        <li><a href="#schorzenia">Schorzenia i profilaktyka</a></li>
+        <li><a href="#produkty">Produkty Whieda</a></li>
+        <li><a href="#synergia">Protokoły łączone</a></li>
+        <li><a href="#bezpieczenstwo">Bezpieczeństwo</a></li>
+        <li><a href="#kontakt">Kontakt i zakup</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Kontakt i Zakupy</h4>
+      <ul class="fl">
+        <li><a href="https://eu.whieda.org/#/register?shareId=2588012114213354484" target="_blank">🛒 Sklep — zarejestruj się</a></li>
+        <li><a href="https://eu.whieda.org/#/register?shareId=2588012206621057310" target="_blank">🤝 Program partnerski</a></li>
+        <li><a href="https://wa.me/48609778110" target="_blank">💬 WhatsApp: +48 609 778 110</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="disc">
+    <strong>Zastrzeżenie:</strong> Produkty Whieda są urządzeniami wellness o charakterze profilaktycznym. Nie są wyrobami medycznymi w rozumieniu Rozporządzenia MDR 2017/745 UE i nie są przeznaczone do diagnozowania ani leczenia chorób. Opisane efekty dotyczą wspomagania naturalnych funkcji organizmu w ramach profilaktyki zdrowotnej. Przed zastosowaniem przy chorobach przewlekłych skonsultuj się z lekarzem. Whieda Baltic · eu.whieda.org · Kontakt: +48 609 778 110
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:.08});
+  reveals.forEach(el => obs.observe(el));
+  const secs = document.querySelectorAll('[id]');
+  const nls = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id; });
+    nls.forEach(a => { a.style.color = a.getAttribute('href') === `#${cur}` ? 'var(--accent)' : ''; });
+  });
+</script>
+</body>
+</html>
